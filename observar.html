@@ -702,6 +702,7 @@ function accionCorreo(){if(!QA)return;var qa=QA;QA=null;try{sessionStorage.remov
     abrir(o.id);
     if(qa.acc==='editar'){setTimeout(function(){var e=$('#eCat'),cd=e&&e.closest('.card');if(cd){cd.classList.add('destello');cd.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(function(){cd.classList.remove('destello')},3500)}},300);return}
     var m=String(qa.acc).match(/^plazo(\d+)$/),txt,c;
+    if(m&&['Cerrada','Reconocida'].indexOf(o.estado)>-1){var bx=document.createElement('div');bx.className='card';bx.style.cssText='border:2px solid var(--ve);background:#eef8ef';bx.innerHTML='<b>Esta observación ya está cerrada.</b> No necesita más plazo.';$('#shB').insertBefore(bx,$('#shB').firstChild);return}
     if(m){var n=+m[1],nuevo=masDias(o.plazo,n);txt='Dar '+n+' días más: el plazo pasa del '+(o.plazo||'—')+' al '+nuevo+'.';c={plazo:nuevo,nota:'Plazo extendido del '+(o.plazo||'—')+' al '+nuevo+' (+'+n+' días, desde el correo de seguimiento).'}}
     else if(qa.acc==='cerrar'){txt='Verificar y cerrar esta observación.';c={estado:'Cerrada',nota:'Verificado y cerrado (desde el correo de seguimiento).'}}
     else if(qa.acc==='devolver'){txt='Devolver a corrección: la corrección no quedó bien.';c={estado:'En corrección',nota:'Devuelto a corrección: la corrección informada no se verificó (desde el correo de seguimiento).'}}
