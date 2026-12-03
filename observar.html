@@ -536,7 +536,7 @@ function pintarMatriz(){var l=S.lista,s=$('#mSuc').value,e=$('#mEst').value;
 /* ---------- al cerrar: preguntar a quién se le informa ---------- */
 function nks(s){return nk(s).split(/\s+/).filter(Boolean).sort().join(' ')}
 function candidatosCierre(o){var nom=(S.ini&&S.ini.nomina)||[],yo=nk(S.ini&&S.ini.u&&S.ini.u.nombre),out=[],ya={};
-  var add=function(n,m,t,c,on){n=String(n||'').trim();m=String(m||'').trim();if(!n&&!m)return;if(n&&nks(n)===nks(yo))return;var w=n?nom.filter(function(x){return nks(x.n)===nks(n)})[0]:null;
+  var add=function(n,m,t,c,on){n=String(n||'').trim();m=String(m||'').trim();var em=n.match(/[\w.+-]+@[\w-]+(\.[\w-]+)+/);if(em){if(!m)m=em[0];n=n.replace(/<.*$/,'').replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/,'').trim()}if(!n&&!m)return;if(n&&nks(n)===nks(yo))return;var w=n?nom.filter(function(x){return nks(x.n)===nks(n)})[0]:null;
     if(!w&&m)w=nom.filter(function(x){return x.m&&String(x.m).toLowerCase()===m.toLowerCase()})[0];
     if(w){n=w.n;m=m||w.m||'';t=t||w.t||'';c=c||w.c||''}if(/zunino\.prevencion@/i.test(m))return;
     var k=nks(n||m),p=ya[k];if(!p&&m)p=out.filter(function(q){return q.correo&&q.correo.toLowerCase()===m.toLowerCase()})[0];if(p){if(on)p.on=true;if(m&&!p.correo)p.correo=m;if(t&&!p.telefono)p.telefono=t;return}
